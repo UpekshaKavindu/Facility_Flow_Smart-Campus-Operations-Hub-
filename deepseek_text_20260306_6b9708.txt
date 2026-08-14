@@ -1,0 +1,61 @@
+{
+  "email": "user@example.com",
+  "id": "69baba8be9d5f414fad90ddf",
+  "name": "user",
+  "roles": [
+    "USER"
+  ]
+}
+
+{
+  "email": "admin@example.com",
+  "id": "69babae5e9d5f414fad90de0",
+  "name": "admin",
+  "roles": [
+    "ADMIN"
+  ]
+}
+
+_____Resources____
+__________________
+
+{
+    "name": "Main Lecture Hall",
+    "type": "Lecture Hall",
+    "capacity": 200,
+    "location": "Building A, Room 101",
+    "status": "ACTIVE",
+    "availabilityWindows": ["Mon-Fri 08:00-18:00", "Sat 09:00-13:00"]
+  },
+  {
+    "name": "CS Lab 1",
+    "type": "Lab",
+    "capacity": 30,
+    "location": "Building B, Room 205",
+    "status": "ACTIVE",
+    "availabilityWindows": ["Mon-Fri 09:00-17:00"]
+  },
+  {
+    "name": "Meeting Room Alpha",
+    "type": "Meeting Room",
+    "capacity": 12,
+    "location": "Building A, Room 304",
+    "status": "ACTIVE",
+    "availabilityWindows": ["Mon-Fri 08:00-20:00"]
+  },
+  {
+    "name": "Projector X200",
+    "type": "Equipment",
+    "capacity": 1,
+    "location": "Equipment Store, Building C",
+    "status": "ACTIVE",
+    "availabilityWindows": ["Mon-Fri 09:00-16:00"]
+  },
+  {
+    "name": "Physics Lab",
+    "type": "Lab",
+    "capacity": 25,
+    "location": "Building D, Room 110",
+    "status": "OUT_OF_SERVICE",
+    "availabilityWindows": []
+  }
