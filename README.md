@@ -18,10 +18,7 @@ A full-stack web platform for managing day-to-day campus operations in one place
 8. [API Overview](#api-overview)
 9. [Security](#security)
 10. [Documentation](#documentation)
-11. [Testing](#testing)
 12. [Contributing](#contributing)
-13. [License](#license)
-
 ---
 
 ## Overview
