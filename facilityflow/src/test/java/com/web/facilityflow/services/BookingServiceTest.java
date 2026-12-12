@@ -66,9 +66,6 @@ class BookingServiceTest {
                 .thenReturn(List.of());
         when(userService.getCurrentUser()).thenReturn(testUser);
 
-        Booking mapped = new Booking();
-        when(modelMapper.map(validRequest, Booking.class)).thenReturn(mapped);
-
         Booking saved = new Booking();
         saved.setId("b1");
         saved.setUser(testUser);
