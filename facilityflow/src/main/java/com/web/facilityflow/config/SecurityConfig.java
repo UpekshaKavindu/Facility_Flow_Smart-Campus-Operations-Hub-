@@ -48,7 +48,7 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/swagger-ui/swagger-initializer.js")
                         .permitAll()
-                        .requestMatchers("/api/**").hasAnyRole("ADMIN","USER")
+                        .requestMatchers("/api/**").hasAnyRole("ADMIN","USER","TECHNICIAN")
                         .anyRequest().authenticated())
 
                 //http.formLogin(Customizer.withDefaults());
