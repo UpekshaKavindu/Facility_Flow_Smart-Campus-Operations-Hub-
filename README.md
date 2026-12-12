@@ -33,21 +33,21 @@ The system consists of a **backend REST API** (`facilityflow`) and a **web front
 
 - User accounts with secure authentication
 - Role-based access (e.g. Student, Staff, Technician, Admin)
-- `TODO:` Facility and resource management
-- `TODO:` Booking / reservation of campus facilities
-- `TODO:` Maintenance and incident request tracking
-- `TODO:` Notifications and status updates
-- `TODO:` Admin dashboard and reports
+- Facility and resource management
+- Booking / reservation of campus facilities
+- Maintenance and incident request tracking
+- Notifications and status updates
+- Admin dashboard and reports
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|------------|
-| Backend | `TODO` (e.g. Java, Spring Boot, Spring Security) |
-| Frontend | `TODO` (e.g. React, Vite, Tailwind CSS) |
-| Database | `TODO` (e.g. MySQL / PostgreSQL / MongoDB) |
-| Authentication | `TODO` (e.g. JWT / OAuth 2.0) |
-| Tools | Git, GitHub, `TODO` (Postman, Maven/Gradle, npm) |
+|-------  |------------|
+| Backend |  Java, Spring Boot, Spring Security |
+| Frontend | React, Vite, Tailwind CSS|
+| Database | MySQL / PostgreSQL / MongoDB        |
+| Authentication |  JWT |
+| Tools | Git, GitHub, Postman, Maven/Gradle, npm |
 
 ## System Architecture
 
@@ -86,9 +86,9 @@ See `System Architecture.docx` for the full design.
 
 ### Prerequisites
 
-- `TODO` Backend runtime (e.g. JDK 17+ and Maven/Gradle)
-- `TODO` Node.js 18+ and npm
-- `TODO` Database server installed and running
+- Backend runtime (e.g. JDK 17+ and Maven/Gradle)
+- Node.js 18+ and npm
+- Database server installed and running
 - Git
 
 ### 1. Clone the repository
@@ -100,7 +100,7 @@ cd Facility_Flow_Smart-Campus-Operations-Hub-
 
 ### 2. Set up the database
 
-`TODO:` Create the database and run the schema or migrations (see `Database Design.docx`).
+connect the mongo data uri with mongo atlas 
 
 ### 3. Run the backend
 
@@ -116,12 +116,11 @@ The API runs at `http://localhost:TODO_PORT`.
 
 ```bash
 cd smart-campus-frontend
-# TODO: replace with your real commands, for example:
 # npm install
 # npm run dev
 ```
 
-The app runs at `http://localhost:TODO_PORT`.
+The app runs at `http://localhost:_PORT`.
 
 For production deployment steps, see `Deployment & Installation Guide.docx`.
 
