@@ -56,6 +56,11 @@ public class SecurityConfig {
 
                 .sessionManagement(session->session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((req, res, authEx) ->
+                                res.sendError(401, "Unauthorized"))    // login නැත්නම් 401
+                        .accessDeniedHandler((req, res, accEx) ->
+                                res.sendError(403, "Forbidden")))
                 .addFilterBefore(jwtAuthFilter, org.springframework.security.web.authentication
                         .UsernamePasswordAuthenticationFilter.class)
 

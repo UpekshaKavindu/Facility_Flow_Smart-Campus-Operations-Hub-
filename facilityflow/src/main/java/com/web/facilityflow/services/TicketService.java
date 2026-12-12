@@ -77,9 +77,9 @@ public class TicketService {
     public List<TicketResponse> getTicketsForUser() {
         User currentUser = userService.getCurrentUser();
         List<Ticket> tickets;
-        if (currentUser.getRoles().equals("ADMIN")) {
+        if (currentUser.getRoles() == Role.ROLE_ADMIN) {
             tickets = ticketRepository.findAll();
-        } else if (currentUser.getRoles().equals("TECHNICIAN")) {
+        } else if (currentUser.getRoles() ==  Role.ROLE_TECHNICIAN) {
             tickets = ticketRepository.findByAssignedTo(currentUser);
         } else {
             tickets = ticketRepository.findByUser(currentUser);
@@ -164,7 +164,7 @@ public class TicketService {
 
         boolean isAuthorized = currentUser.getId().equals(ticket.getUser().getId())
                 || (ticket.getAssignedTo() != null && currentUser.getId().equals(ticket.getAssignedTo().getId()))
-                || currentUser.getRoles().equals("ADMIN");
+                || currentUser.getRoles() == Role.ROLE_ADMIN;
         if (!isAuthorized) {
             throw new BadRequestException("You are not authorized to comment on this ticket");
         }
@@ -233,7 +233,7 @@ public class TicketService {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Comment not found"));
         User currentUser = userService.getCurrentUser();
-        if (!comment.getUser().getId().equals(currentUser.getId()) && !currentUser.getRoles().equals("ADMIN")) {
+        if (!comment.getUser().getId().equals(currentUser.getId()) && currentUser.getRoles() != Role.ROLE_ADMIN ) {
             throw new BadRequestException("You are not authorized to delete this comment");
         }
         commentRepository.deleteById(commentId);

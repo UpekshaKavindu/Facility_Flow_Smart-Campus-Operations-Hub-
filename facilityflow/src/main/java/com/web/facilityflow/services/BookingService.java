@@ -120,7 +120,7 @@ public class BookingService {
     public BookingResponse cancelBooking(String bookingId) {
         Booking booking = getBooking(bookingId);
         User currentUser = userService.getCurrentUser();
-        if (!booking.getUser().getId().equals(currentUser.getId()) && !currentUser.getRoles().equals("ADMIN")) {
+        if (!booking.getUser().getId().equals(currentUser.getId()) && currentUser.getRoles() != Role.ROLE_ADMIN) {
             throw new BadRequestException("You are not authorized to cancel this booking");
         }
         if (booking.getStatus() != Booking.Status.APPROVED) {

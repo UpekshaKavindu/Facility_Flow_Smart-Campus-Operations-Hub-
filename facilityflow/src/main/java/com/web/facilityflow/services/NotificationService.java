@@ -37,7 +37,7 @@ public class NotificationService {
 
     public void createNotificationForAdmins(String message, Notification.Type type, String relatedId) {
         List<User> admins = userRepository.findAll().stream()
-                .filter(u -> u.getRoles().equals("ADMIN"))
+                .filter(u -> u.getRoles()== Role.ROLE_ADMIN)
                 .collect(Collectors.toList());
         for (User admin : admins) {
             createNotification(admin.getId(), message, type, relatedId);
