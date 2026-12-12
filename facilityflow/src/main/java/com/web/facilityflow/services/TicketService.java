@@ -36,11 +36,17 @@ public class TicketService {
     public TicketResponse createTicket(TicketRequest request, List<MultipartFile> files) {
         User currentUser = userService.getCurrentUser();
 
-        Ticket ticket = modelMapper.map(request, Ticket.class);
+        Ticket ticket = new Ticket();
+        ticket.setResourceId(request.getResourceId());
+        ticket.setCategory(request.getCategory());
+        ticket.setDescription(request.getDescription());
+        ticket.setPriority(request.getPriority());
+        ticket.setContactDetails(request.getContactDetails());
         ticket.setUser(currentUser);
         ticket.setStatus(Ticket.Status.OPEN);
         ticket.setCreatedAt(LocalDateTime.now());
         ticket.setUpdatedAt(LocalDateTime.now());
+
         Ticket saved = ticketRepository.save(ticket);
 
         // Attachments (max 3)

@@ -42,16 +42,29 @@ public class UserService {
 
     public User getCurrentUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof User) {
-            return (User) auth.getPrincipal();
+        if (auth == null || !auth.isAuthenticated()) {
+            throw new RuntimeException("User not authenticated");
         }
-        // JWT filter එකෙන් load කළ UserDetails එක User type එකට cast කරන්න
-        if (auth != null && auth.getPrincipal() instanceof org.springframework.security.core.userdetails.User) {
-            String email = auth.getName();
-            return userrepo.findByEmail(email)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
+        Object principal = auth.getPrincipal();
+
+        // Case 1: principal is already a User (JWT filter path)
+        if (principal instanceof User user) {
+            return user;
         }
-        throw new RuntimeException("User not authenticated");
+
+        // Case 2: principal is a UserDetails — look up by email
+        if (principal instanceof org.springframework.security.core.userdetails.UserDetails) {
+            return userrepo.findByEmail(auth.getName())
+                    .orElseThrow(() -> new RuntimeException("User not found: " + auth.getName()));
+        }
+
+        // Case 3: principal is just a String (test path / mock auth)
+        if (principal instanceof String) {
+            return userrepo.findByEmail((String) principal)
+                    .orElseThrow(() -> new RuntimeException("User not found: " + principal));
+        }
+
+        throw new RuntimeException("Unsupported principal type: " + principal.getClass());
     }
 
     public User getUserById(String userId) {

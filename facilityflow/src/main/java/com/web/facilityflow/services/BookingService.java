@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @Service
 @RequiredArgsConstructor
 public class BookingService {
@@ -46,7 +47,13 @@ public class BookingService {
 
         User currentUser = userService.getCurrentUser();
 
-        Booking booking = modelMapper.map(request, Booking.class);
+        Booking booking = new Booking();
+        booking.setResourceId(request.getResourceId());
+        booking.setStartTime(request.getStartTime());
+        booking.setEndTime(request.getEndTime());
+        booking.setPurpose(request.getPurpose());
+        booking.setAttendees(request.getAttendees());
+
         booking.setUser(currentUser);
         booking.setStatus(Booking.Status.PENDING);
         booking.setCreatedAt(LocalDateTime.now());
