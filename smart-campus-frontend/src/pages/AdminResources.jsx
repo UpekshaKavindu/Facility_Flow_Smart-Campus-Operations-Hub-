@@ -34,7 +34,12 @@ const AdminResources = ({ createMode = false }) => {
       const response = await api.get('/resources');
       setResources(extractList(response.data)); // backend returns a Page ({ content: [...] })
     } catch (error) {
-      toast.error('Failed to fetch resources');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch resources';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -80,7 +85,12 @@ const AdminResources = ({ createMode = false }) => {
       await fetchResources();
       resetForm();
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Failed to save resource');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to save resource';
+
+      toast.error(message);
     } finally {
       setFormLoading(false);
     }
@@ -93,7 +103,12 @@ const AdminResources = ({ createMode = false }) => {
       toast.success('Resource deleted');
       fetchResources();
     } catch (error) {
-      toast.error('Failed to delete resource');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to delete resource';
+
+      toast.error(message);
     }
   };
 

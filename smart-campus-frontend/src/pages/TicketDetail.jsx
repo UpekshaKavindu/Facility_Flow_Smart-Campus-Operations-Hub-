@@ -49,7 +49,11 @@ const TicketDetail = () => {
       const response = await api.get(`/tickets/${id}`);
       setTicket(response.data);
     } catch (error) {
-      toast.error('Failed to load ticket');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to load tickets';
+      toast.error(message);
       navigate('/my-tickets');
     } finally {
       setLoading(false);
@@ -61,18 +65,36 @@ const TicketDetail = () => {
       const response = await api.get(`/tickets/${id}/comments`);
       setComments(response.data || []);
     } catch (error) {
-      console.error('Failed to load comments');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to load comments';
+
+      toast.error(message);
     }
   };
 
   const handleStatusChange = async (newStatus) => {
     setStatusSaving(true);
     try {
-      await api.put(`/tickets/${id}/status`, { status: newStatus });
+      await api.put(
+          `/tickets/${id}/status`,
+          null,
+          {
+            params: {
+              status: newStatus
+            }
+          }
+      );
       toast.success('Status updated');
       fetchTicket();
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to update status');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to update status';
+
+      toast.error(message);
     } finally {
       setStatusSaving(false);
     }
@@ -83,12 +105,25 @@ const TicketDetail = () => {
     if (!assignId.trim()) return;
     setAssigning(true);
     try {
-      await api.put(`/tickets/${id}/assign`, { userId: assignId.trim() });
+      await api.put(
+          `/tickets/${id}/assign`,
+          null,
+          {
+            params: {
+              technicianId: assignId.trim()
+            }
+          }
+      );
       toast.success('Ticket assigned');
       setAssignId('');
       fetchTicket();
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to assign ticket');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to assign ticket';
+
+      toast.error(message);
     } finally {
       setAssigning(false);
     }
@@ -103,7 +138,12 @@ const TicketDetail = () => {
       setComment('');
       fetchComments();
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to add comment');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to add comment';
+
+      toast.error(message);
     } finally {
       setPosting(false);
     }
@@ -115,7 +155,12 @@ const TicketDetail = () => {
       await api.delete(`/tickets/comments/${commentId}`);
       fetchComments();
     } catch (error) {
-      toast.error('Failed to delete comment');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to delete comment';
+
+      toast.error(message);
     }
   };
 

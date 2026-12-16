@@ -8,6 +8,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import EmptyState from '../components/common/EmptyState';
 import TicketCard from '../components/tickets/TicketCard';
 import { extractList } from '../api/extractList';
+import toast from "react-hot-toast";
 
 const MyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -22,7 +23,12 @@ const MyTickets = () => {
       const response = await api.get('/tickets');
       setTickets(extractList(response.data));
     } catch (error) {
-      console.error('Failed to fetch tickets');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch tickets';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }

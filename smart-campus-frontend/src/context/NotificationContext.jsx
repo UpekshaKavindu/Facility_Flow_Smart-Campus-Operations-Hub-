@@ -6,6 +6,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import api from '../api/axiosConfig';
 import { useAuth } from './AuthContext';
 import { extractList } from '../api/extractList';
+import toast from "react-hot-toast";
 
 const NotificationContext = createContext();
 
@@ -26,6 +27,12 @@ export const NotificationProvider = ({ children }) => {
       const unread = list.filter(n => !n.read).length;
       setUnreadCount(unread);
     } catch (error) {
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch notification';
+
+      toast.error(message);
       console.error('Failed to fetch notifications');
     } finally {
       setLoading(false);
@@ -40,6 +47,12 @@ export const NotificationProvider = ({ children }) => {
       );
       setUnreadCount(prev => Math.max(0, prev - 1));
     } catch (error) {
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to mark as read';
+
+      toast.error(message);
       console.error('Failed to mark as read');
     }
   };

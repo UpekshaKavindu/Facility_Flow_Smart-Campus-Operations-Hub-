@@ -21,7 +21,12 @@ const Resources = () => {
       const response = await api.get('/resources');
       setResources(extractList(response.data)); // backend may return a Page ({ content: [...] }) or a plain array
     } catch (error) {
-      toast.error('Failed to fetch resources');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch resources';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -39,7 +44,12 @@ const Resources = () => {
       const response = await api.get(`/resources?${params.toString()}`);
       setResources(extractList(response.data));
     } catch (error) {
-      toast.error('Failed to filter resources');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to filter resources';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }

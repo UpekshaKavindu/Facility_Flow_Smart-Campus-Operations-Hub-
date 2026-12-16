@@ -22,6 +22,7 @@ public class Ticket {
     private Priority priority;
     private String contactDetails;
     private Status status;// OPEN, IN_PROGRESS, RESOLVED, CLOSED, REJECTED
+    @DBRef
     private User assignedTo; // userId of technician
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

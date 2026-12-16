@@ -11,6 +11,7 @@ import {
   PlusIcon,
 } from '@heroicons/react/24/outline';
 import { extractList } from '../api/extractList';
+import toast from "react-hot-toast";
 
 const getGreeting = () => {
   const hour = new Date().getHours();
@@ -37,7 +38,12 @@ const Dashboard = () => {
           resources: extractList(resourcesRes.data).length,
         });
       } catch (error) {
-        console.error('Failed to load dashboard stats');
+        const message =
+            error.response?.data?.message ||
+            error.response?.data ||
+            'Failed to load dashboard stats';
+
+        toast.error(message);
       }
     };
     loadCounts();

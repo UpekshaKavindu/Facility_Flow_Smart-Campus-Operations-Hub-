@@ -33,7 +33,12 @@ const AdminBookings = () => {
       const response = await api.get(`/bookings${params}`);
       setBookings(extractList(response.data));
     } catch (error) {
-      toast.error('Failed to fetch bookings');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch bookings';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -45,7 +50,12 @@ const AdminBookings = () => {
       toast.success('Booking approved');
       fetchBookings();
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to approve booking');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to approve bookings';
+
+      toast.error(message);
     }
   };
 
@@ -61,7 +71,13 @@ const AdminBookings = () => {
       setReason('');
       fetchBookings();
     } catch (error) {
-      toast.error(error.response?.data || 'Failed to reject booking');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to reject bookings';
+
+      toast.error(message);
+
     }
   };
 

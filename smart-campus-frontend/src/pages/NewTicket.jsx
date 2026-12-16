@@ -35,7 +35,12 @@ const NewTicket = () => {
       const response = await api.get('/resources');
       setResources(extractList(response.data));
     } catch (error) {
-      toast.error('Failed to load resources');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to load resources';
+
+      toast.error(message);
     }
   };
 

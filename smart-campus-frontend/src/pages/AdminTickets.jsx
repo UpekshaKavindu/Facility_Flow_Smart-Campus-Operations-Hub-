@@ -22,11 +22,16 @@ const AdminTickets = () => {
 
   const fetchTickets = async () => {
     try {
-      const endpoint = isAdmin ? '/tickets' : '/tickets/assigned';
+      const endpoint =  '/tickets';
       const response = await api.get(endpoint);
       setTickets(extractList(response.data));
     } catch (error) {
-      toast.error('Failed to fetch tickets');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch tickets';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }

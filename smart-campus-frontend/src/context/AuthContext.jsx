@@ -44,7 +44,12 @@ export const AuthProvider = ({ children }) => {
       toast.success('Login successful!');
       return true;
     } catch (error) {
-      toast.error(error.response?.data || 'Login failed');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'login failed';
+
+      toast.error(message);
       return false;
     }
   };
@@ -55,7 +60,12 @@ export const AuthProvider = ({ children }) => {
       toast.success('Registration successful! Please login.');
       return true;
     } catch (error) {
-      toast.error(error.response?.data || 'Registration failed');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Registration failed';
+
+      toast.error(message);
       return false;
     }
   };

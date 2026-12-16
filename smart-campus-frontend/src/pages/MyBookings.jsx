@@ -36,7 +36,12 @@ const MyBookings = ({ createMode = false }) => {
       const response = await api.get('/bookings/my');
       setBookings(extractList(response.data));
     } catch (error) {
-      toast.error('Failed to fetch bookings');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch bookings';
+
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -47,7 +52,12 @@ const MyBookings = ({ createMode = false }) => {
       const response = await api.get('/resources');
       setResources(extractList(response.data)); // backend returns a Page ({ content: [...] })
     } catch (error) {
-      console.error('Failed to fetch resources');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to fetch resources';
+
+      toast.error(message);
     }
   };
 
@@ -61,8 +71,14 @@ const MyBookings = ({ createMode = false }) => {
       fetchBookings();
       setFormData({ resourceId: '', startTime: '', endTime: '', purpose: '', attendees: 1 });
     } catch (error) {
-      // backend real error eka user ta penna denna (e.g. "already booked")
-      toast.error(error.response?.data || 'Failed to create booking');
+
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to create booking';
+
+      toast.error(message);
+      
     } finally {
       setFormLoading(false);
     }
@@ -75,7 +91,12 @@ const MyBookings = ({ createMode = false }) => {
       toast.success('Booking cancelled');
       fetchBookings();
     } catch (error) {
-      toast.error('Failed to cancel booking');
+      const message =
+          error.response?.data?.message ||
+          error.response?.data ||
+          'Failed to cancel booking';
+
+      toast.error(message);
     }
   };
 
