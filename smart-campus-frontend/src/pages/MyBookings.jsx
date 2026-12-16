@@ -1,4 +1,3 @@
- 
 /* eslint-disable react-hooks/immutability */
 /* eslint-disable no-unused-vars */
 import { useState, useEffect } from 'react';
@@ -10,10 +9,11 @@ import EmptyState from '../components/common/EmptyState';
 import BookingCard from '../components/bookings/BookingCard';
 import BookingForm from '../components/bookings/BookingForm';
 import { extractList } from '../api/extractList';
+import useNames from '../hooks/useNames';
 
 const MyBookings = ({ createMode = false }) => {
   const [bookings, setBookings] = useState([]);
-  const [resources, setResources] = useState([]);
+  const { resources, resourceName } = useNames();
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(createMode);
   const [formLoading, setFormLoading] = useState(false);
@@ -27,7 +27,6 @@ const MyBookings = ({ createMode = false }) => {
 
   useEffect(() => {
     fetchBookings();
-    fetchResources();
   }, []);
 
   const fetchBookings = async () => {
@@ -44,20 +43,6 @@ const MyBookings = ({ createMode = false }) => {
       toast.error(message);
     } finally {
       setLoading(false);
-    }
-  };
-
-  const fetchResources = async () => {
-    try {
-      const response = await api.get('/resources');
-      setResources(extractList(response.data)); // backend returns a Page ({ content: [...] })
-    } catch (error) {
-      const message =
-          error.response?.data?.message ||
-          error.response?.data ||
-          'Failed to fetch resources';
-
-      toast.error(message);
     }
   };
 
@@ -78,7 +63,7 @@ const MyBookings = ({ createMode = false }) => {
           'Failed to create booking';
 
       toast.error(message);
-      
+
     } finally {
       setFormLoading(false);
     }
@@ -101,37 +86,42 @@ const MyBookings = ({ createMode = false }) => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-10">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-2xl font-bold sm:text-3xl">My bookings</h1>
-        <button onClick={() => setShowModal(true)} className="btn btn-primary">
-          <PlusIcon className="h-4 w-4" />
-          New booking
-        </button>
-      </div>
-
-      {loading ? (
-        <LoadingSpinner />
-      ) : bookings.length === 0 ? (
-        <EmptyState message="No bookings yet. Reserve a resource to get started." />
-      ) : (
-        <div className="space-y-4">
-          {bookings.map((booking) => (
-            <BookingCard key={booking.id} booking={booking} onCancel={handleCancel} />
-          ))}
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-10">
+        <div className="mb-8 flex items-center justify-between">
+          <h1 className="text-2xl font-bold sm:text-3xl">My bookings</h1>
+          <button onClick={() => setShowModal(true)} className="btn btn-primary">
+            <PlusIcon className="h-4 w-4" />
+            New booking
+          </button>
         </div>
-      )}
 
-      <BookingForm
-        isOpen={showModal}
-        onClose={() => setShowModal(false)}
-        onSubmit={handleSubmit}
-        resources={resources}
-        formData={formData}
-        setFormData={setFormData}
-        loading={formLoading}
-      />
-    </div>
+        {loading ? (
+            <LoadingSpinner />
+        ) : bookings.length === 0 ? (
+            <EmptyState message="No bookings yet. Reserve a resource to get started." />
+        ) : (
+            <div className="space-y-4">
+              {bookings.map((booking) => (
+                  <BookingCard
+                      key={booking.id}
+                      booking={booking}
+                      resourceName={resourceName(booking.resourceId)}
+                      onCancel={handleCancel}
+                  />
+              ))}
+            </div>
+        )}
+
+        <BookingForm
+            isOpen={showModal}
+            onClose={() => setShowModal(false)}
+            onSubmit={handleSubmit}
+            resources={resources}
+            formData={formData}
+            setFormData={setFormData}
+            loading={formLoading}
+        />
+      </div>
   );
 };
 
