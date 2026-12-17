@@ -151,4 +151,37 @@ public class BookingService {
         }
         return response;
     }
+
+    // Exposed for internal tool: returns conflicts for a window.
+    public List<Booking> findConflicts(String resourceId, LocalDateTime start, LocalDateTime end,
+                                       List<Booking.Status> excluded) {
+        return bookingRepository.findConflictingBookings(resourceId, start, end, excluded);
+    }
+
+    // Used by the Booking Agent tool. Same rules as createBooking, but acting user is explicit.
+    @Transactional
+    public BookingResponse createBookingForUser(BookingRequest request, User actingUser) {
+        resourceRepository.findById(request.getResourceId())
+                .orElseThrow(() -> new ResourceNotFoundException("Resource not found"));
+        List<Booking.Status> excluded = List.of(Booking.Status.REJECTED, Booking.Status.CANCELLED);
+        if (!bookingRepository.findConflictingBookings(
+                request.getResourceId(), request.getStartTime(), request.getEndTime(), excluded).isEmpty()) {
+            throw new ConflictException("Resource is already booked for the selected time range");
+        }
+        Booking booking = new Booking();
+        booking.setResourceId(request.getResourceId());
+        booking.setStartTime(request.getStartTime());
+        booking.setEndTime(request.getEndTime());
+        booking.setPurpose(request.getPurpose());
+        booking.setAttendees(request.getAttendees());
+        booking.setUser(actingUser);
+        booking.setStatus(Booking.Status.PENDING);
+        booking.setCreatedAt(LocalDateTime.now());
+        booking.setUpdatedAt(LocalDateTime.now());
+        Booking saved = bookingRepository.save(booking);
+        notificationService.createNotificationForAdmins(
+                "New booking request from " + actingUser.getName(),
+                Notification.Type.BOOKING, saved.getId());
+        return mapToResponse(saved);
+    }
 }

@@ -18,6 +18,7 @@ import AdminResources from './pages/AdminResources';
 import AdminBookings from './pages/AdminBookings';
 import AdminTickets from './pages/AdminTickets';
 import Notifications from './pages/Notifications';
+import AiAssistant from './pages/AiAssistant';
 
 const AppShell = ({ children }) => {
   const location = useLocation();
@@ -76,6 +77,7 @@ function App() {
 
                 {/* Admin + Technician */}
                 <Route path="/admin/tickets" element={<ProtectedRoute roles={['ROLE_ADMIN', 'ROLE_TECHNICIAN']}><AdminTickets /></ProtectedRoute>} />
+                <Route path="/ai" element={<ProtectedRoute><AiAssistant /></ProtectedRoute>} />
               </Routes>
             </ErrorBoundary>
           </AppShell>

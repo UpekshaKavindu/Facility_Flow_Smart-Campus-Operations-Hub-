@@ -53,6 +53,7 @@ public class NotificationService {
                     response.setUserId(n.getUser().getId());
                     response.setUserName(n.getUser().getName());
                     response.setUserEmail(n.getUser().getEmail());
+                    response.setRead(n.isRead());
                     return response;
                 })
                 .collect(Collectors.toList());

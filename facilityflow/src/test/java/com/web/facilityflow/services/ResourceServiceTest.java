@@ -60,4 +60,16 @@ class ResourceServiceTest {
         assertThrows(ResourceNotFoundException.class,
                 () -> resourceService.deleteResource("x"));
     }
+    @Test
+    void getAllResources_withFilter_returnsPagedFilteredList() {
+        var r = new com.web.facilityflow.model.Resource();
+        r.setId("r1"); r.setName("Lab A"); r.setType("Lab"); r.setCapacity(40); r.setLocation("A"); r.setStatus(com.web.facilityflow.model.Resource.Status.ACTIVE);
+        when(resourceRepository.findByFilters(eq("Lab"), eq(40), eq("A"))).thenReturn(java.util.List.of(r));
+
+        var page = resourceService.getAllResources("Lab", 40, "A", org.springframework.data.domain.PageRequest.of(0, 10));
+
+        assertNotNull(page);
+        assertEquals(1, page.getTotalElements());
+        assertEquals("Lab A", page.getContent().get(0).getName());
+    }
 }

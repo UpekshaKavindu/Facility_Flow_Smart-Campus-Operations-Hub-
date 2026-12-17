@@ -8,10 +8,12 @@ import com.web.facilityflow.repo.ResourceRepo;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Service
 @RequiredArgsConstructor
@@ -22,14 +24,27 @@ public class ResourceService {
     public Page<ResourceResponse> getAllResources(String type, Integer minCapacity, String location, Pageable pageable) {
         if (type != null || minCapacity != null || location != null) {
             List<Resource> resources = resourceRepository.findByFilters(
-                    type != null ? type : "",
+                    escapeRegex(type),
                     minCapacity != null ? minCapacity : 0,
-                    location != null ? location : ""
+                    escapeRegex(location)
             );
-            return null;
+            // Apply paging in-memory for the filtered list.
+            int start = (int) pageable.getOffset();
+            int end = Math.min(start + pageable.getPageSize(), resources.size());
+            List<Resource> pageContent = start >= resources.size() ? List.of() : resources.subList(start, end);
+            return new PageImpl<>(
+                    pageContent.stream().map(r -> modelMapper.map(r, ResourceResponse.class)).toList(),
+                    pageable,
+                    resources.size()
+            );
         }
         Page<Resource> resources = resourceRepository.findAll(pageable);
         return resources.map(res -> modelMapper.map(res, ResourceResponse.class));
+    }
+
+    private static String escapeRegex(String input) {
+        if (input == null || input.isBlank()) return ".*";
+        return Pattern.quote(input);
     }
 
     public ResourceResponse getResourceById(String id) {
@@ -47,7 +62,6 @@ public class ResourceService {
     public ResourceResponse updateResource(String id, ResourceRequest request) {
         Resource existing = resourceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found with id: " + id));
-        // Update fields
         existing.setName(request.getName());
         existing.setType(request.getType());
         existing.setCapacity(request.getCapacity());

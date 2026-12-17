@@ -1,5 +1,6 @@
 package com.web.facilityflow.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.web.facilityflow.model.Notification;
 import lombok.Data;
 
@@ -14,6 +15,9 @@ public class NotificationResponse {
     private String message;
     private Notification.Type type;
     private String relatedId;
-    private Boolean isRead;
+
+    @JsonProperty("read")
+    private Boolean read;
+
     private LocalDateTime createdAt;
 }

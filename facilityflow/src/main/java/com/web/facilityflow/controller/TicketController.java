@@ -34,6 +34,11 @@ public class TicketController {
         return ResponseEntity.ok(ticketService.getTicketsBasedOnRole());
     }
 
+    @GetMapping("/my")
+    public ResponseEntity<List<TicketResponse>> getMyTickets() {
+        return ResponseEntity.ok(ticketService.getTicketsForUser());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> getTicketById(@PathVariable String id) {
         return ResponseEntity.ok(ticketService.getTicketById(id));
