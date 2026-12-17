@@ -38,8 +38,8 @@ const Resources = () => {
       const params = new URLSearchParams();
       if (filters.type) params.append('type', filters.type);
       if (filters.location) params.append('location', filters.location);
-      // backend param එකේ නම "capacity" — "minCapacity" නෙවෙයි
-      if (filters.minCapacity) params.append('capacity', filters.minCapacity);
+      // Backend param is "minCapacity" (ResourceController).
+      if (filters.minCapacity) params.append('minCapacity', filters.minCapacity);
 
       const response = await api.get(`/resources?${params.toString()}`);
       setResources(extractList(response.data));
@@ -48,7 +48,6 @@ const Resources = () => {
           error.response?.data?.message ||
           error.response?.data ||
           'Failed to filter resources';
-
       toast.error(message);
     } finally {
       setLoading(false);

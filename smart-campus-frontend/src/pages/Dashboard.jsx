@@ -29,7 +29,7 @@ const Dashboard = () => {
       try {
         const [bookingsRes, ticketsRes, resourcesRes] = await Promise.all([
           api.get('/bookings/my'),
-          api.get('/tickets/my'),
+          api.get('/tickets'),
           api.get('/resources'),
         ]);
         setCounts({
@@ -42,7 +42,6 @@ const Dashboard = () => {
             error.response?.data?.message ||
             error.response?.data ||
             'Failed to load dashboard stats';
-
         toast.error(message);
       }
     };

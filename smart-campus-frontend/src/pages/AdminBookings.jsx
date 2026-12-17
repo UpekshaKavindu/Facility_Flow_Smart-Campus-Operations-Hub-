@@ -67,7 +67,7 @@ const AdminBookings = () => {
       return;
     }
     try {
-      await api.put(`/bookings/${id}/reject`, { reason });
+      await api.put(`/bookings/${id}/reject`, null, { params: { reason } });
       toast.success('Booking rejected');
       setRejectingId(null);
       setReason('');
@@ -76,10 +76,8 @@ const AdminBookings = () => {
       const message =
           error.response?.data?.message ||
           error.response?.data ||
-          'Failed to reject bookings';
-
+          'Failed to reject booking';
       toast.error(message);
-
     }
   };
 
